@@ -42,7 +42,7 @@ function ResultsScreen({ pack, examQuestions, responses, flagged, elapsedMs, onR
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.4, 0.7, 0.2, 1] }}
       >
-        <div className="start-eyebrow">Exam complete · {pack.code}</div>
+        <h1 className="start-eyebrow">Exam complete · {pack.code}</h1>
         <div className="results-score">
           <m.span
             className="results-percent"
@@ -52,7 +52,7 @@ function ResultsScreen({ pack, examQuestions, responses, flagged, elapsedMs, onR
           >{pct}%</m.span>
           <span className="results-fraction">{correct} / {total} correct</span>
         </div>
-        <div style={{color: "var(--mut)", fontSize: 14}}>Finished in {formatTime(elapsedMs)}</div>
+        <div style={{color: "var(--mut)", fontSize: "var(--t-base)"}}>Finished in {formatTime(elapsedMs)}</div>
 
         <m.div
           className="results-stats"

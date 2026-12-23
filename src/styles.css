@@ -1,4 +1,4 @@
-/* ---- Design system v2.0. ----
+/* ---- Design system v2.1. ----
    The tokens and the glass layer are chen97/todo's public/tokens.css and
    public/glass.css, copied verbatim into public/look/ by tools/sync-look.sh
    and linked from index.html: tokens.css before this file, glass.css after
@@ -43,7 +43,9 @@ body {
   /* Kill the iOS gray flash on tap — buttons have their own :active state. */
   -webkit-tap-highlight-color: transparent;
 }
-.mono { font-family: var(--f-mono); }
+/* Codes, counts and labels: the text font with even digits. The mono font is for code. */
+.mono { font-variant-numeric: tabular-nums; }
+.docs-panel .mono { font-family: var(--f-mono); }
 
 button { font-family: inherit; cursor: pointer; }
 ::selection { background: var(--ac); color: var(--on-accent); }
@@ -59,15 +61,17 @@ button { font-family: inherit; cursor: pointer; }
 .app-shell { flex: 1; display: flex; flex-direction: column; }
 
 /* Topbar */
+:root { --notch: env(safe-area-inset-top, 0px); }
 .topbar {
   display: flex; align-items: center; gap: var(--s3);
   padding: var(--s2) var(--s4);
-  padding-top: max(var(--s2), env(safe-area-inset-top));
+  padding-top: max(var(--s2), var(--notch));
   border-bottom: 1px solid var(--glass-line);
   background: var(--bar-glass);
   position: sticky; top: 0; z-index: 30;
   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
-  flex-wrap: nowrap;
+  /* Large text makes the buttons wider than the bar: they take a second row, never the edge. */
+  flex-wrap: wrap; justify-content: flex-end;
 }
 .topbar-brand {
   display: flex; align-items: center; gap: var(--s2);
@@ -86,6 +90,8 @@ button { font-family: inherit; cursor: pointer; }
   font-size: var(--t-sm); font-weight: 650;
 }
 .topbar-spacer { flex: 1; }
+/* The one header button with a word: the shared look makes every .icon-btn a 36px square. */
+.icon-btn.topbar-restart { width: auto; padding: 0 14px; }
 .topbar-meta {
   display: flex; align-items: center; gap: var(--s2);
   color: var(--mut);
@@ -108,7 +114,7 @@ button { font-family: inherit; cursor: pointer; }
   transition: background 120ms, border-color 120ms, color 120ms;
 }
 .icon-btn:hover, .ghost-btn:hover { background: var(--line-strong); }
-.icon-btn.square { width: var(--ctl-w-icon); padding: 0; justify-content: center; }
+.icon-btn.square { padding: 0; justify-content: center; }
 .icon-btn:active, .ghost-btn:active { transform: scale(0.95); }
 /* Text-based language toggle sized to match the square icon buttons. */
 .icon-btn.lang-btn {
@@ -169,7 +175,7 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--mut);
-  margin-bottom: var(--s1);
+  margin: 0 0 var(--s1);
 }
 .start-title {
   font-size: var(--t-4xl);
@@ -212,7 +218,7 @@ button { font-family: inherit; cursor: pointer; }
   100% { transform: scale(1); }
 }
 .pack-code {
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-sm); font-weight: 600;
   background: var(--in);
   color: var(--tx);
@@ -222,7 +228,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .pack-info { flex: 1; min-width: 0; }
 .pack-title { font-weight: 550; margin-bottom: var(--s0); letter-spacing: -0.005em; }
-.pack-meta { color: var(--mut); font-size: var(--t-sm); font-family: var(--f-mono); }
+.pack-meta { color: var(--mut); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
 /* --mut on the 14% selected tint over --bg is 4.35 in light — under 4.5.
    Meta text is only read, never an indicator, so it is promoted to --tx
    (components.md § the promotion rule). */
@@ -328,7 +334,7 @@ button { font-family: inherit; cursor: pointer; }
 .docs-toggle:hover { background: var(--glass-2); color: var(--tx); }
 .docs-toggle .i { width: 16px; height: 16px; color: var(--ac); }
 .docs-toggle span:nth-child(2) { flex: 1; text-align: left; }
-.docs-caret { font-size: var(--t-sm); transition: transform 180ms; }
+.docs-caret { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--mut); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 180ms; }
 .docs-caret.open { transform: rotate(180deg); }
 
 .docs-panel {
@@ -441,7 +447,7 @@ button { font-family: inherit; cursor: pointer; }
   padding: 12px 14px;
   font-size: var(--t-sm);
   line-height: 1.55;
-  color: var(--mut);
+  color: var(--tx);
   white-space: pre-wrap;
   max-height: 220px;
   overflow-y: auto;
@@ -628,7 +634,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .timer-pill {
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-xs); font-weight: 600;
   padding: 5px 10px;
   border: 0;
@@ -658,7 +664,7 @@ button { font-family: inherit; cursor: pointer; }
   flex-wrap: wrap;
 }
 .q-num {
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-xs);
   background: var(--in);
   color: var(--tx);
@@ -667,17 +673,14 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 650;
 }
 .q-tag {
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-xs); font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
-  border-radius: var(--r-full);
+  padding: 3px 10px;
+  border-radius: var(--r-lg);
   border: 1px solid var(--line-strong);
   color: var(--mut);
-  white-space: nowrap;
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* A long domain name wraps inside its pill; it is never cut. */
+  max-width: 100%; overflow-wrap: anywhere; line-height: 1.4;
 }
 .q-tag.diff-easy   { color: var(--ok-tx); border-color: var(--ok); }
 .q-tag.diff-hard   { color: var(--bad-tx);  border-color: var(--bad); }
@@ -747,7 +750,7 @@ button { font-family: inherit; cursor: pointer; }
   display: grid; place-items: center;
   border-radius: var(--r-full);
   border: 1.5px solid var(--mut);
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-md);
   font-weight: 600;
   color: var(--mut);
@@ -796,7 +799,11 @@ button { font-family: inherit; cursor: pointer; }
 }
 .option-card.is-correct { animation: popIn 280ms cubic-bezier(.4,.7,.2,1); }
 .option-card.is-incorrect { animation: popIn 280ms cubic-bezier(.4,.7,.2,1); }
-.option-card.is-dim { opacity: 0.62; transition: opacity 250ms ease; }
+/* The options that are neither right nor picked step back: a fainter edge, no fill, quiet ink. The words are
+   not faded, because the reason under a wrong option is there to be read (fading them measured 2.97:1). */
+.option-card.is-dim { border-color: var(--line); background: transparent; }
+.option-card.is-dim .opt-key { border-color: var(--line-strong); background: transparent; }
+.option-card.is-dim .opt-text { color: var(--mut); }
 
 /* Multi-select: pre-submit pending pick */
 .option-card.is-pending {
@@ -908,7 +915,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .autoadvance {
   display: flex; align-items: center; gap: var(--s2);
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-xs); font-weight: 600;
   color: var(--ac-tx);
   padding: 6px 10px;
@@ -1182,7 +1189,7 @@ html[data-theme="dark"] .search-input {
 .palette-row:hover { background: var(--in); }
 .palette-row.current { background: color-mix(in srgb, var(--ac) 12%, transparent); border-left-color: var(--ac); }
 .palette-num {
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-sm);
   color: var(--mut);
   width: 36px; flex-shrink: 0;
@@ -1236,7 +1243,7 @@ html[data-theme="dark"] .search-input {
   line-height: 1.05;
 }
 .results-fraction {
-  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--t-xl);
   color: var(--mut);
 }
@@ -1275,7 +1282,7 @@ html[data-theme="dark"] .search-input {
 .domain-name { flex: 1; font-size: var(--t-base); }
 .domain-bar { width: 120px; height: 6px; background: var(--in); border-radius: var(--r-full); overflow: hidden; }
 .domain-bar-fill { height: 100%; background: var(--grad-soft); border-radius: inherit; }
-.domain-score { font-family: var(--f-mono); font-size: var(--t-sm); color: var(--mut); min-width: 56px; text-align: right; }
+.domain-score { font-variant-numeric: tabular-nums; font-size: var(--t-sm); color: var(--mut); min-width: 56px; text-align: right; }
 
 /* svg icons */
 .i { width: 16px; height: 16px; display: inline-block; vertical-align: middle; }
@@ -1290,6 +1297,8 @@ html[data-theme="dark"] .search-input {
 .palette-row { transition: background 120ms, transform 80ms; }
 .palette-row:active { transform: scale(0.98); }
 
+/* A mouse gets 24px to press, whatever the switch draws; touch gets 44 (below). */
+.switch::before { content: ""; position: absolute; inset: -3px 0; }
 /* Switch toggle — squish on press */
 .switch:active::after { width: calc(var(--h) - 2px); }
 
@@ -1310,14 +1319,35 @@ html[data-theme="dark"] .search-input {
    because a 72px headline genuinely does not fit a phone — and it steps to
    the scale's own neighbouring rungs, with the line-height and letter-spacing
    that tokens.md § display type assigns each one. */
+@media (max-width: 1023px) {
+  .topbar-brand-text, .topbar-btn-text { display: none; }
+  .icon-btn.topbar-restart { width: calc(36px * var(--t-scale)); padding: 0; justify-content: center; }
+}
+/* A phone, inside an exam: the two switches keep their words, on a first row with the mark. That row
+   scrolls away (the negative offset); the tools stay. 48px = the 44px row and the 4px gap. */
+@media (max-width: 640px) {
+  .topbar.two-rows { top: -48px; }
+  .topbar.two-rows > * { order: 2; }
+  .topbar.two-rows > :is(.topbar-brand, .topbar-spacer, .toggle-row) { order: 0; }
+  .topbar.two-rows::before { content: ""; order: 1; flex: 0 0 100%; height: 0; margin-top: calc(-1 * var(--s1)); }
+  .topbar.two-rows .toggle-row { min-height: 44px; }
+  .topbar.two-rows .timer-pill { margin-right: auto; }
+  /* In the home-screen app the bar is padded for the notch, and the first row would stop inside that padding,
+     under the clock. A solid strip over the padding hides it there. It hangs on the shell: the bar's own blur
+     would make "fixed" mean fixed to the bar. The menu page needs it only where its bar scrolls away too. */
+  .app-shell::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: var(--notch); z-index: 31;
+    background: linear-gradient(var(--bar-glass), var(--bar-glass)), var(--bg);
+  }
+  .toggle-row { gap: var(--s1); font-size: var(--t-xs); font-weight: 550; }
+  .toggle-row + .toggle-row { margin-left: var(--s1); }
+}
+@media (min-width: 390px) { .app-shell:has(.topbar:not(.two-rows))::before { content: none; } }
 @media (max-width: 820px) {
-  .topbar { padding-inline: var(--s3); gap: var(--s1); flex-wrap: wrap; }
-  .topbar-brand-text { display: none; }
+  .topbar { padding-inline: var(--s3); gap: var(--s1) var(--s2); }
   .topbar-meta { gap: var(--s1); }
   .topbar-meta .dot { display: none; }
   .toggle-row { padding: 2px 0; }
-  .toggle-row .toggle-row-label { display: none; }
-  .topbar-btn-text { display: none; }
   .timer-pill { padding: 4px 9px; }
   .timer-pill-label { display: none; }
 }
@@ -1333,14 +1363,25 @@ html[data-theme="dark"] .search-input {
   .results-stats { grid-template-columns: 1fr; }
   .nav-row { flex-wrap: wrap; gap: var(--s2); }
   .nav-row .ghost-btn { flex: 1; justify-content: center; }
+  /* The name takes the line and the bar runs under it: a third of a phone broke words in the middle. */
+  .domain-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2) var(--s3); }
+  .domain-name { grid-column: 1 / -1; }
+  .domain-bar { width: auto; }
   .pack-card { padding: var(--s3); gap: var(--s3); }
   .start-actions { flex-direction: column; align-items: stretch; }
   .start-actions .primary-btn { width: 100%; }
   .start-actions .nav-hint { display: none; }
   .topbar-meta { display: none; }
-  .q-tag { padding: 2px 7px; max-width: 130px; }
 }
 
+/* The narrowest phones. The menu page has two switches and two buttons: without the mark they fit one row, and
+   where they still need two (320px, or large text) the bar scrolls away with the page. With a language button,
+   the theme button makes room for the clock: the theme is in Settings too, the time is nowhere else. */
+@media (max-width: 389px) {
+  .topbar:not(.two-rows) { position: relative; }
+  .topbar:not(.two-rows) .topbar-brand { display: none; }
+}
+@media (max-width: 374px) { .topbar:has(.lang-btn):has(.timer-pill) .theme-btn { display: none; } }
 @media (max-width: 380px) {
   .topbar { padding-inline: var(--s2); }
   .question-card { padding: var(--s3); }
@@ -1354,14 +1395,18 @@ html[data-theme="dark"] .search-input {
 @media (max-width: 760px), (pointer: coarse) {
   .icon-btn, .ghost-btn, .primary-btn, .primary-btn.small, .ghost-btn.small,
   .docs-toggle, .chip, .config-input, .config-select, .search-input { min-height: 44px; }
-  .icon-btn.square, .pack-delete, .upload-feedback-close, .q-flag { width: 44px; height: 44px; }
+  .icon-btn.square, .icon-btn.topbar-restart, .pack-delete, .upload-feedback-close, .q-flag { width: 44px; height: 44px; }
   .opt-key { width: 32px; height: 32px; }
   .palette-row { min-height: 52px; }
+  .filter-chips .chip { min-width: 44px; }
+  .nav-row-hint { display: none; }   /* keyboard hints, on a screen with no keyboard */
   .config-input, .config-select, .search-input { font-size: max(16px, var(--t-md)); }
   /* The switch draws 40×24 and takes taps across 44×44. */
   .switch { --w: 40px; --h: 24px; }
   .switch::before { content: ""; position: absolute; inset: -10px -2px; }
 }
+/* A wide touch screen (an iPad on its side) shows the word on Restart, so the button is as wide as the word. */
+@media (min-width: 1024px) and (pointer: coarse) { .icon-btn.topbar-restart { width: auto; } }
 
 /* Respect the user's OS-level motion preference for the CSS-driven
    transitions and keyframes (Motion already covers its own via MotionConfig). */

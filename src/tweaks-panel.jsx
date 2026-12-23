@@ -105,10 +105,13 @@ const __TWEAKS_STYLE = `
   /* tokens.md § inputs have a 16px floor on small viewports. */
   @media (max-width:760px){.twk-field{font-size:max(16px,var(--twk-t))}}
 
-  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:var(--s2) 0;
-    border-radius:var(--r-full);background:var(--line-strong);outline-offset:var(--s1)}
+  /* The input is the area to press, the track inside it is the 4px line. */
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:24px;margin:0;
+    border-radius:var(--r-full);background:none}
+  .twk-slider::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-full);background:var(--line-strong)}
+  .twk-slider::-moz-range-track{height:4px;border-radius:var(--r-full);background:var(--line-strong)}
   .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-    width:14px;height:14px;border-radius:var(--r-full);background:var(--ac-fill);border:0;cursor:default}
+    width:14px;height:14px;margin-top:-5px;border-radius:var(--r-full);background:var(--ac-fill);border:0;cursor:default}
   .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:var(--r-full);
     background:var(--ac-fill);border:0;cursor:default}
 
@@ -134,6 +137,7 @@ const __TWEAKS_STYLE = `
   .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:var(--r-full);
     background:var(--mut);transition:background var(--d-fast) var(--ease-out);cursor:default;padding:0}
   .twk-toggle[data-on="1"]{background:var(--ac)}
+  .twk-toggle::after{content:"";position:absolute;inset:-3px 0}
   .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--r-full);
     background:var(--panel);transition:transform var(--d-fast) var(--ease-out)}
   .twk-toggle[data-on="1"] i{transform:translateX(14px)}
@@ -194,7 +198,11 @@ const __TWEAKS_STYLE = `
     .twk-x{min-width:44px;min-height:44px}
     .twk-seg button{min-height:44px}
     .twk-field,.twk-num,.twk-btn{height:auto;min-height:44px}
+    .twk-slider{height:44px}
+    .twk-slider::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}
+    .twk-slider::-moz-range-thumb{width:22px;height:22px}
     .twk-toggle{width:44px;height:26px}
+    .twk-toggle::after{content:"";position:absolute;inset:-9px 0}
     .twk-toggle i{width:22px;height:22px}
     .twk-toggle[data-on="1"] i{transform:translateX(18px)}
   }
@@ -374,7 +382,7 @@ function TweakRow({ label, value, children, inline = false }) {
 function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
   return (
     <TweakRow label={label} value={`${value}${unit}`}>
-      <input type="range" className="twk-slider" min={min} max={max} step={step}
+      <input type="range" className="twk-slider" aria-label={label} min={min} max={max} step={step}
              value={value} onChange={(e) => onChange(Number(e.target.value))} />
     </TweakRow>
   );
@@ -385,7 +393,7 @@ function TweakToggle({ label, value, onChange }) {
     <div className="twk-row twk-row-h">
       <div className="twk-lbl"><span>{label}</span></div>
       <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
-              role="switch" aria-checked={!!value}
+              role="switch" aria-checked={!!value} aria-label={label}
               onClick={() => onChange(!value)}><i /></button>
     </div>
   );
