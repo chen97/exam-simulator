@@ -1,5 +1,5 @@
 #!/bin/sh
-# Design system v2.0: every site and app in this estate wears the look whose source lives in
+# Design system v2.1: every site and app in this estate wears the look whose source lives in
 # chen97/todo: public/tokens.css (the tokens) and public/glass.css (the "Soft glass" layer).
 # A repo copies this script once, to tools/sync-look.sh, and never edits it. The script copies the
 # two files, unchanged, into one folder of that repo and records the commit in a SOURCE file. Never

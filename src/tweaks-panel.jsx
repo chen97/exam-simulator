@@ -195,6 +195,7 @@ const __TWEAKS_STYLE = `
     .twk-seg button{min-height:44px}
     .twk-field,.twk-num,.twk-btn{height:auto;min-height:44px}
     .twk-toggle{width:44px;height:26px}
+    .twk-toggle::after{content:"";position:absolute;inset:-9px 0}
     .twk-toggle i{width:22px;height:22px}
     .twk-toggle[data-on="1"] i{transform:translateX(18px)}
   }
@@ -374,7 +375,7 @@ function TweakRow({ label, value, children, inline = false }) {
 function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
   return (
     <TweakRow label={label} value={`${value}${unit}`}>
-      <input type="range" className="twk-slider" min={min} max={max} step={step}
+      <input type="range" className="twk-slider" aria-label={label} min={min} max={max} step={step}
              value={value} onChange={(e) => onChange(Number(e.target.value))} />
     </TweakRow>
   );
@@ -385,7 +386,7 @@ function TweakToggle({ label, value, onChange }) {
     <div className="twk-row twk-row-h">
       <div className="twk-lbl"><span>{label}</span></div>
       <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
-              role="switch" aria-checked={!!value}
+              role="switch" aria-checked={!!value} aria-label={label}
               onClick={() => onChange(!value)}><i /></button>
     </div>
   );

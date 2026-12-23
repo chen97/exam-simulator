@@ -72,7 +72,7 @@ function Topbar({
   language, onToggleLanguage, showLanguage,
 }) {
   return (
-    <header className="topbar">
+    <header className={"topbar" + (mode === "start" ? "" : " two-rows")}>
       <div className="topbar-brand">
         <div className="brand-mark">eX</div>
         <span className="topbar-brand-text">Exam Simulator</span>
@@ -161,8 +161,8 @@ function Topbar({
       </button>
 
       {mode !== "start" && (
-        <button className="icon-btn" onClick={onRestart} title="Restart">
-          <Icon.restart /> <span className="topbar-btn-text" style={{fontSize: 13}}>Restart</span>
+        <button className="icon-btn topbar-restart" onClick={onRestart} title="Restart" aria-label="Restart">
+          <Icon.restart /> <span className="topbar-btn-text">Restart</span>
         </button>
       )}
     </header>
@@ -357,7 +357,7 @@ function StartScreen({ packs, onStart, onUpload, onDeleteCustom, uploadError, up
         <button className="docs-toggle" onClick={() => setShowDocs((v) => !v)}>
           <Icon.book />
           <span>{showDocs ? "Hide" : "Show"} JSON format guide</span>
-          <span className={"docs-caret" + (showDocs ? " open" : "")}>▾</span>
+          <svg className={"docs-caret" + (showDocs ? " open" : "")} viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </button>
 
         {showDocs && (
@@ -545,7 +545,7 @@ function QuestionCard({
         </button>
       </div>
 
-      <h2 className="q-stem">{locText(question.stem, lang)}</h2>
+      <h1 className="q-stem">{locText(question.stem, lang)}</h1>
 
       <div className="options">
         {question.options.map((opt) => (
@@ -669,6 +669,7 @@ function PaletteDrawer({ open, onClose, examQuestions, responses, flagged, curre
                 className="search-input"
                 type="search"
                 placeholder="Search questions, domains, IDs…"
+                aria-label="Search questions"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -696,6 +697,7 @@ function PaletteDrawer({ open, onClose, examQuestions, responses, flagged, curre
                   key={it.q.id}
                   variants={rowVariants}
                   className={"palette-row" + (it.posIdx === currentIndex ? " current" : "")}
+                  aria-label={`${it.posIdx + 1}. ${locText(it.q.stem, lang)}${it.status === "unanswered" ? "" : `, ${it.status}`}${it.flagged ? ", flagged" : ""}`}
                   onClick={() => { onJump(it.posIdx); onClose(); }}
                 >
                   <span className="palette-num">{String(it.posIdx + 1).padStart(2, "0")}</span>
