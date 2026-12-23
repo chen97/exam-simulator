@@ -105,10 +105,13 @@ const __TWEAKS_STYLE = `
   /* tokens.md § inputs have a 16px floor on small viewports. */
   @media (max-width:760px){.twk-field{font-size:max(16px,var(--twk-t))}}
 
-  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:var(--s2) 0;
-    border-radius:var(--r-full);background:var(--line-strong);outline-offset:var(--s1)}
+  /* The input is the area to press, the track inside it is the 4px line. */
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:24px;margin:0;
+    border-radius:var(--r-full);background:none}
+  .twk-slider::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-full);background:var(--line-strong)}
+  .twk-slider::-moz-range-track{height:4px;border-radius:var(--r-full);background:var(--line-strong)}
   .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-    width:14px;height:14px;border-radius:var(--r-full);background:var(--ac-fill);border:0;cursor:default}
+    width:14px;height:14px;margin-top:-5px;border-radius:var(--r-full);background:var(--ac-fill);border:0;cursor:default}
   .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:var(--r-full);
     background:var(--ac-fill);border:0;cursor:default}
 
@@ -195,6 +198,9 @@ const __TWEAKS_STYLE = `
     .twk-x{min-width:44px;min-height:44px}
     .twk-seg button{min-height:44px}
     .twk-field,.twk-num,.twk-btn{height:auto;min-height:44px}
+    .twk-slider{height:44px}
+    .twk-slider::-webkit-slider-thumb{width:22px;height:22px;margin-top:-9px}
+    .twk-slider::-moz-range-thumb{width:22px;height:22px}
     .twk-toggle{width:44px;height:26px}
     .twk-toggle::after{content:"";position:absolute;inset:-9px 0}
     .twk-toggle i{width:22px;height:22px}

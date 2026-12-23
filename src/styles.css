@@ -1334,14 +1334,15 @@ html[data-theme="dark"] .search-input {
   .topbar.two-rows .timer-pill { margin-right: auto; }
   /* In the home-screen app the bar is padded for the notch, and the first row would stop inside that padding,
      under the clock. A solid strip over the padding hides it there. It hangs on the shell: the bar's own blur
-     would make "fixed" mean fixed to the bar. */
-  .app-shell:has(.topbar.two-rows)::before {
+     would make "fixed" mean fixed to the bar. The menu page needs it only where its bar scrolls away too. */
+  .app-shell::before {
     content: ""; position: fixed; inset: 0 0 auto; height: var(--notch); z-index: 31;
     background: linear-gradient(var(--bar-glass), var(--bar-glass)), var(--bg);
   }
   .toggle-row { gap: var(--s1); font-size: var(--t-xs); font-weight: 550; }
   .toggle-row + .toggle-row { margin-left: var(--s1); }
 }
+@media (min-width: 390px) { .app-shell:has(.topbar:not(.two-rows))::before { content: none; } }
 @media (max-width: 820px) {
   .topbar { padding-inline: var(--s3); gap: var(--s1) var(--s2); }
   .topbar-meta { gap: var(--s1); }
@@ -1375,12 +1376,12 @@ html[data-theme="dark"] .search-input {
 
 /* The narrowest phones. The menu page has two switches and two buttons: without the mark they fit one row, and
    where they still need two (320px, or large text) the bar scrolls away with the page. With a language button,
-   the clock makes room for it. */
+   the theme button makes room for the clock: the theme is in Settings too, the time is nowhere else. */
 @media (max-width: 389px) {
   .topbar:not(.two-rows) { position: relative; }
   .topbar:not(.two-rows) .topbar-brand { display: none; }
 }
-@media (max-width: 344px) { .topbar:has(.lang-btn) .timer-pill { display: none; } }
+@media (max-width: 374px) { .topbar:has(.lang-btn):has(.timer-pill) .theme-btn { display: none; } }
 @media (max-width: 380px) {
   .topbar { padding-inline: var(--s2); }
   .question-card { padding: var(--s3); }
@@ -1404,6 +1405,8 @@ html[data-theme="dark"] .search-input {
   .switch { --w: 40px; --h: 24px; }
   .switch::before { content: ""; position: absolute; inset: -10px -2px; }
 }
+/* A wide touch screen (an iPad on its side) shows the word on Restart, so the button is as wide as the word. */
+@media (min-width: 1024px) and (pointer: coarse) { .icon-btn.topbar-restart { width: auto; } }
 
 /* Respect the user's OS-level motion preference for the CSS-driven
    transitions and keyframes (Motion already covers its own via MotionConfig). */

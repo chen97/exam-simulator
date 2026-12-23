@@ -156,7 +156,7 @@ function Topbar({
         <Icon.sliders />
       </button>
 
-      <button className="icon-btn square" onClick={onToggleTheme} title="Toggle theme (D)" aria-label="Toggle dark mode">
+      <button className="icon-btn square theme-btn" onClick={onToggleTheme} title="Toggle theme (D)" aria-label="Toggle dark mode">
         {theme === "dark" ? <Icon.sun /> : <Icon.moon />}
       </button>
 
