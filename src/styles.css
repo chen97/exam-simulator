@@ -45,6 +45,7 @@ body {
 }
 /* Codes, counts and labels: the text font with even digits. The mono font is for code. */
 .mono { font-variant-numeric: tabular-nums; }
+.docs-panel .mono { font-family: var(--f-mono); }
 
 button { font-family: inherit; cursor: pointer; }
 ::selection { background: var(--ac); color: var(--on-accent); }
@@ -60,10 +61,11 @@ button { font-family: inherit; cursor: pointer; }
 .app-shell { flex: 1; display: flex; flex-direction: column; }
 
 /* Topbar */
+:root { --notch: env(safe-area-inset-top, 0px); }
 .topbar {
   display: flex; align-items: center; gap: var(--s3);
   padding: var(--s2) var(--s4);
-  padding-top: max(var(--s2), env(safe-area-inset-top));
+  padding-top: max(var(--s2), var(--notch));
   border-bottom: 1px solid var(--glass-line);
   background: var(--bar-glass);
   position: sticky; top: 0; z-index: 30;
@@ -1330,6 +1332,13 @@ html[data-theme="dark"] .search-input {
   .topbar.two-rows::before { content: ""; order: 1; flex: 0 0 100%; height: 0; margin-top: calc(-1 * var(--s1)); }
   .topbar.two-rows .toggle-row { min-height: 44px; }
   .topbar.two-rows .timer-pill { margin-right: auto; }
+  /* In the home-screen app the bar is padded for the notch, and the first row would stop inside that padding,
+     under the clock. A solid strip over the padding hides it there. It hangs on the shell: the bar's own blur
+     would make "fixed" mean fixed to the bar. */
+  .app-shell:has(.topbar.two-rows)::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: var(--notch); z-index: 31;
+    background: linear-gradient(var(--bar-glass), var(--bar-glass)), var(--bg);
+  }
   .toggle-row { gap: var(--s1); font-size: var(--t-xs); font-weight: 550; }
   .toggle-row + .toggle-row { margin-left: var(--s1); }
 }
@@ -1364,6 +1373,14 @@ html[data-theme="dark"] .search-input {
   .topbar-meta { display: none; }
 }
 
+/* The narrowest phones. The menu page has two switches and two buttons: without the mark they fit one row, and
+   where they still need two (320px, or large text) the bar scrolls away with the page. With a language button,
+   the clock makes room for it. */
+@media (max-width: 389px) {
+  .topbar:not(.two-rows) { position: relative; }
+  .topbar:not(.two-rows) .topbar-brand { display: none; }
+}
+@media (max-width: 344px) { .topbar:has(.lang-btn) .timer-pill { display: none; } }
 @media (max-width: 380px) {
   .topbar { padding-inline: var(--s2); }
   .question-card { padding: var(--s3); }
