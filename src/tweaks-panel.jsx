@@ -134,6 +134,7 @@ const __TWEAKS_STYLE = `
   .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:var(--r-full);
     background:var(--mut);transition:background var(--d-fast) var(--ease-out);cursor:default;padding:0}
   .twk-toggle[data-on="1"]{background:var(--ac)}
+  .twk-toggle::after{content:"";position:absolute;inset:-3px 0}
   .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:var(--r-full);
     background:var(--panel);transition:transform var(--d-fast) var(--ease-out)}
   .twk-toggle[data-on="1"] i{transform:translateX(14px)}

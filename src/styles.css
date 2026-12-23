@@ -88,6 +88,8 @@ button { font-family: inherit; cursor: pointer; }
   font-size: var(--t-sm); font-weight: 650;
 }
 .topbar-spacer { flex: 1; }
+/* The one header button with a word: the shared look makes every .icon-btn a 36px square. */
+.icon-btn.topbar-restart { width: auto; padding: 0 14px; }
 .topbar-meta {
   display: flex; align-items: center; gap: var(--s2);
   color: var(--mut);
@@ -110,7 +112,7 @@ button { font-family: inherit; cursor: pointer; }
   transition: background 120ms, border-color 120ms, color 120ms;
 }
 .icon-btn:hover, .ghost-btn:hover { background: var(--line-strong); }
-.icon-btn.square { width: var(--ctl-w-icon); padding: 0; justify-content: center; }
+.icon-btn.square { padding: 0; justify-content: center; }
 .icon-btn:active, .ghost-btn:active { transform: scale(0.95); }
 /* Text-based language toggle sized to match the square icon buttons. */
 .icon-btn.lang-btn {
@@ -1293,6 +1295,8 @@ html[data-theme="dark"] .search-input {
 .palette-row { transition: background 120ms, transform 80ms; }
 .palette-row:active { transform: scale(0.98); }
 
+/* A mouse gets 24px to press, whatever the switch draws; touch gets 44 (below). */
+.switch::before { content: ""; position: absolute; inset: -3px 0; }
 /* Switch toggle — squish on press */
 .switch:active::after { width: calc(var(--h) - 2px); }
 
@@ -1315,6 +1319,7 @@ html[data-theme="dark"] .search-input {
    that tokens.md § display type assigns each one. */
 @media (max-width: 1023px) {
   .topbar-brand-text, .topbar-btn-text { display: none; }
+  .icon-btn.topbar-restart { width: calc(36px * var(--t-scale)); padding: 0; justify-content: center; }
 }
 /* A phone, inside an exam: the two switches keep their words, on a first row with the mark. That row
    scrolls away (the negative offset); the tools stay. 48px = the 44px row and the 4px gap. */
@@ -1357,7 +1362,6 @@ html[data-theme="dark"] .search-input {
   .start-actions .primary-btn { width: 100%; }
   .start-actions .nav-hint { display: none; }
   .topbar-meta { display: none; }
-  .topbar-restart { width: 44px; padding: 0; justify-content: center; }
 }
 
 @media (max-width: 380px) {
@@ -1373,10 +1377,10 @@ html[data-theme="dark"] .search-input {
 @media (max-width: 760px), (pointer: coarse) {
   .icon-btn, .ghost-btn, .primary-btn, .primary-btn.small, .ghost-btn.small,
   .docs-toggle, .chip, .config-input, .config-select, .search-input { min-height: 44px; }
-  .icon-btn.square, .pack-delete, .upload-feedback-close, .q-flag { width: 44px; height: 44px; }
+  .icon-btn.square, .icon-btn.topbar-restart, .pack-delete, .upload-feedback-close, .q-flag { width: 44px; height: 44px; }
   .opt-key { width: 32px; height: 32px; }
   .palette-row { min-height: 52px; }
-  .chip { min-width: 44px; }
+  .filter-chips .chip { min-width: 44px; }
   .nav-row-hint { display: none; }   /* keyboard hints, on a screen with no keyboard */
   .config-input, .config-select, .search-input { font-size: max(16px, var(--t-md)); }
   /* The switch draws 40×24 and takes taps across 44×44. */
